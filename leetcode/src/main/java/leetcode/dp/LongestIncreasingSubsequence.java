@@ -1,7 +1,7 @@
 package leetcode.dp;
 
 public class LongestIncreasingSubsequence {
-
+/*return the length of the longest strictly increasing subsequence.*/
   int lengthOfLIS(int[] nums) {
     
     int[] T = new int[nums.length];

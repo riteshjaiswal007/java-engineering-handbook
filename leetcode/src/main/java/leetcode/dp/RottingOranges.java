@@ -1,9 +1,11 @@
-package leetcode.twodarray;
+package leetcode.dp;
 
 import java.util.*;
 
 public class RottingOranges {
-
+    /*Return the minimum number of minutes that must elapse
+    until no cell has a fresh orange. If this is
+    impossible, return -1.*/
     public static int orangesRotting(int[][] grid) {
 
         int rows = grid.length;

@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "OrderManagementSystem",
+    "_postman_id": "6c3e3bb7-5b1a-4c8e-9a5f-ordermanagement",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderNumber\": \"ORD-1001\",\n  \"customerName\": \"Amit Sharma\",\n  \"productName\": \"Laptop\",\n  \"quantity\": 2,\n  \"unitPrice\": 65000.0,\n  \"status\": \"CREATED\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "Get All Orders",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "Get Order By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/orders/1"
+      }
+    },
+    {
+      "name": "Update Order",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderNumber\": \"ORD-1001\",\n  \"customerName\": \"Amit Sharma\",\n  \"productName\": \"Laptop Pro\",\n  \"quantity\": 1,\n  \"unitPrice\": 72000.0,\n  \"status\": \"CONFIRMED\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/orders/1"
+      }
+    },
+    {
+      "name": "Delete Order",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/orders/1"
+      }
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 package leetcode.dp;
 
 public class HouseRobber {
-
+/*return the maximum amount of money you can rob tonight without
+    alerting the police.*/
     public int rob(int[] houseMoney) {
 
         int prev2 = 0;
