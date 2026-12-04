@@ -1,0 +1,88 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: order-management-system
+
+  datasource:
+    url: jdbc:h2:mem:ordermanagementdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        acknowledge-mode: auto
+        default-requeue-rejected: false
+        concurrency: 1
+        max-concurrency: 3
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+    consumer:
+      group-id: order-management-consumer
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.example.ordermanagement.*"
+        spring.json.value.default.type: "com.example.ordermanagement.messaging.OrderEvent"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  messaging:
+    rabbit:
+      exchange: orders.exchange
+      routing-key: orders.event
+      queue: orders.queue
+      dead-letter-exchange: orders.dlx
+      dead-letter-queue: orders.dlq
+      dead-letter-routing-key: orders.dead
+    kafka:
+      topic: orders.events
+      dlt-topic: orders.events-dlt
+    outbox:
+      fixed-delay-ms: 1000
+      batch-size: 50
+
+logging:
+  level:
+    com.example.ordermanagement: INFO
+    org.springframework.amqp: INFO

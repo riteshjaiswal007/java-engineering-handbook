@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "OrderManagementSystem - REST + RabbitMQ + Kafka",
+    "_postman_id": "c421e05d-1f55-4f2a-a8b0-ordermanagement",
+    "description": "CRUD APIs. Every mutating API writes an outbox event which is published to RabbitMQ and Kafka.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderNumber\": \"ORD-1001\",\n  \"customerName\": \"Amit Sharma\",\n  \"productName\": \"Laptop\",\n  \"quantity\": 2,\n  \"unitPrice\": 65000.0,\n  \"status\": \"CREATED\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "Get All Orders",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "Get Order By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/orders/1"
+      }
+    },
+    {
+      "name": "Get Orders By Status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/orders/status/CREATED"
+      }
+    },
+    {
+      "name": "Update Order",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderNumber\": \"ORD-1001\",\n  \"customerName\": \"Amit Sharma\",\n  \"productName\": \"Laptop Pro\",\n  \"quantity\": 1,\n  \"unitPrice\": 72000.0,\n  \"status\": \"CONFIRMED\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/orders/1"
+      }
+    },
+    {
+      "name": "Cancel Order",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/orders/1/cancel"
+      }
+    },
+    {
+      "name": "Delete Order",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/orders/1"
+      }
+    }
+  ]
+}
