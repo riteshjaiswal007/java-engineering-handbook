@@ -6,19 +6,19 @@ import java.util.Queue;
 /**
  * Definition for a binary tree node.
  */
-public class TreeNode {
+public class TreeNodeTraversal {
 
   public int val;
-  public TreeNode left;
-  public TreeNode right;
+  public TreeNodeTraversal left;
+  public TreeNodeTraversal right;
 
-  public TreeNode(int x) {
+  public TreeNodeTraversal(int x) {
     val = x;
     left = null;
     right = null;
   }
 
-  public static void inOrderTraversal(TreeNode root) {
+  public static void inOrderTraversal(TreeNodeTraversal root) {
 
     // Terminating condition
     if (root == null)
@@ -34,7 +34,7 @@ public class TreeNode {
     inOrderTraversal(root.right);
   }
 
-  public static void preOrderTraversal(TreeNode root) {
+  public static void preOrderTraversal(TreeNodeTraversal root) {
 
     // Terminating condition
     if (root == null)
@@ -50,7 +50,7 @@ public class TreeNode {
     preOrderTraversal(root.right);
   }
 
-  public static void postOrderTraversal(TreeNode root) {
+  public static void postOrderTraversal(TreeNodeTraversal root) {
 
     // Terminating condition
     if (root == null)
@@ -66,16 +66,16 @@ public class TreeNode {
     System.out.print(root.val + " -> ");
   }
 
-  public static void levelOrderTraversal(TreeNode root) {
+  public static void levelOrderTraversal(TreeNodeTraversal root) {
 
-    Queue<TreeNode> treeNodeQueue = new LinkedList<>();
+    Queue<TreeNodeTraversal> treeNodeQueue = new LinkedList<>();
 
     // Start with the first/root node
     treeNodeQueue.add(root);
 
     // Run a loop till this queue is not empty
     while (!treeNodeQueue.isEmpty()) {
-      TreeNode treeNode = treeNodeQueue.poll();
+      TreeNodeTraversal treeNode = treeNodeQueue.poll();
 
       // Print the value
       System.out.print(treeNode.val + " -> ");
@@ -94,17 +94,17 @@ public class TreeNode {
 
     // Creating a tree that looks like
     //            2
-    TreeNode root = new TreeNode(2);
+    TreeNodeTraversal root = new TreeNodeTraversal(2);
 
     // Adding left and right child
     //            2
     //          /  \
     //        8     4
-    root.left = new TreeNode(8);
-    root.right = new TreeNode(4);
+    root.left = new TreeNodeTraversal(8);
+    root.right = new TreeNodeTraversal(4);
 
-    TreeNode leftNode = root.left;
-    TreeNode rightNode = root.right;
+    TreeNodeTraversal leftNode = root.left;
+    TreeNodeTraversal rightNode = root.right;
 
     // Adding more child to left node
     //            2
@@ -112,8 +112,8 @@ public class TreeNode {
     //        8     4
     //      /  \
     //     3   7
-    leftNode.left = new TreeNode(3);
-    leftNode.right = new TreeNode(7);
+    leftNode.left = new TreeNodeTraversal(3);
+    leftNode.right = new TreeNodeTraversal(7);
 
     // Adding child to right node
     //            2
@@ -121,7 +121,7 @@ public class TreeNode {
     //        8     4
     //      /  \     \
     //     3   7      1
-    rightNode.right = new TreeNode(1);
+    rightNode.right = new TreeNodeTraversal(1);
 
     // Adding child to child of right node
     //            2
@@ -131,7 +131,7 @@ public class TreeNode {
     //     3   7      1
     //               /
     //              6
-    rightNode.right.left = new TreeNode(6);
+    rightNode.right.left = new TreeNodeTraversal(6);
 
     // Will print 2
     System.out.println(root.val);

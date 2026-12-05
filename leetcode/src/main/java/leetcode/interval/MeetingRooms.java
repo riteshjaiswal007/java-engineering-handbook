@@ -1,7 +1,8 @@
 package leetcode.interval;
 
 import java.util.Arrays;
-
+/*Given an array of meeting time intervals,
+        determine if a person can attend all meetings.*/
 public class MeetingRooms {
 
     public static boolean canAttendMeetings(int[][] intervals) {
@@ -11,8 +12,7 @@ public class MeetingRooms {
         }
 
         // Sort by meeting start time
-        Arrays.sort(intervals,
-            (a, b) -> Integer.compare(a[0], b[0]));
+        Arrays.sort(intervals,(a, b) -> Integer.compare(a[0], b[0]));
 
         // Check consecutive meetings
         for (int i = 1; i < intervals.length; i++) {

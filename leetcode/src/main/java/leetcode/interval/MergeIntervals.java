@@ -5,10 +5,8 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
-/**
- * Created by nikoo28 on 11/8/19 12:58 AM
- */
-
+/*Given an array of intervals, merge all overlapping intervals
+        and return an array of non-overlapping intervals.*/
 class MergeIntervals {
 
   int[][] merge(int[][] intervals) {

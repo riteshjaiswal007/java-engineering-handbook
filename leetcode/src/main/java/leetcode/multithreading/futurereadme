@@ -1,0 +1,24 @@
+It uses an Order Management System example and demonstrates:
+1. supplyAsync() – execute an asynchronous task and return a result.
+2. thenApply() – transform the result.
+3. thenAccept() – consume the result.
+4. thenRun() – execute an action without using the previous result.
+5. thenCompose() – chain dependent asynchronous operations.
+6. thenCombine() – combine independent asynchronous operations.
+7. allOf() – wait for multiple futures to complete.
+8. exceptionally() – recover from an exception.
+9. handle() – handle both success and failure.
+10. whenComplete() – perform logging or cleanup.
+11. thenApplyAsync() – execute a stage asynchronously using a custom executor.
+
+Understand the chaining methods
+Method	      ReceivesPreviousResult?	        Returns
+thenApply()	    Yes	                            Transformed result
+thenAccept()	Yes	                             Void
+thenRun()	    No	                             Void
+thenCompose()	Yes	                             Flattens another CompletableFuture
+thenCombine()	Two results	                     Combined result
+allOf()	        Multiple futures	             Void
+exceptionally()	Exception	                      Recovery result
+handle()	    Result and exception	          Transformed result
+whenComplete()	Result and exception	          Observes completion

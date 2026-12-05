@@ -1,7 +1,8 @@
 package leetcode.interval;
 
 import java.util.Arrays;
-
+/*Given an array of intervals, return the minimum number of intervals
+        you need to remove to make the remaining intervals non-overlapping.*/
 public class NonOverlappingIntervals {
 
     public static int eraseOverlapIntervals(int[][] intervals) {

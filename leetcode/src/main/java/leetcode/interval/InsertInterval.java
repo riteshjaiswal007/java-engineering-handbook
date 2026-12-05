@@ -1,7 +1,11 @@
 package leetcode.interval;
 
 import java.util.*;
+/*Problem: You are given a collection of non-overlapping intervals
+        sorted by their start times. Insert a new interval into the
+        intervals and merge if necessary.
 
+        Return the resulting array of non-overlapping intervals.*/
 public class InsertInterval {
 
     public static int[][] insert(
